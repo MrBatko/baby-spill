@@ -1,5 +1,5 @@
 let regneStykke = document.getElementById("regneStykke");
-let plusPå;
+let plusPå = true;
 let minusPå;
 let gangePå;
 let delePå;
@@ -9,36 +9,14 @@ let regneTypeTegn;
 
 
 
-
+let antallFeil;
+let antallRiktig;
 
 let runde;
 let svar;
-
+let antallRunderInt;
 
 // Check box
-
-
-
-
-function start(){
-    runde = 0;
-    nesteRunde()
-}
-
-
-function svarTest(i){
-    if (svar+ "" === i)
-        {
-        console.log("riktig svar")
-        nesteRunde()
-        document.getElementById("svar").value = '';
-
-    }else 
-        {
-        console.log("feil svar")
-
-    }
-}
 
 
 const pluss = document.getElementById('pluss');
@@ -76,9 +54,46 @@ gange.addEventListener('change', function() {
   }
 });
 
+var antallRunder = document.getElementById("runder");
+antallRunder.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        antallRunderInt = document.getElementById("runder").value;
+        console.log(antallRunderInt)
+
+    }
+});
+
+
+
+function start(){
+    runde = 0;
+    nesteRunde()
+}
+
+
+function svarTest(i){
+    if (svar+ "" === i)
+        {
+        console.log("riktig svar")
+        nesteRunde()
+        antallRiktig++
+        document.getElementById("svar").value = '';
+
+    }else if (svar +"" === "")
+        {
+        console.log("feil svar")
+        antallFeil++
+        nesteRunde()
+        document.getElementById("svar").value = '';
+    }
+}
+
 function nesteRunde(){
     if (runde === undefined){return;}
     runde++
+    if (antallRunderInt = runde){
+
+    }
     let tall1 = Math.floor(Math.random()*9)+1;
     let tall2 = Math.floor(Math.random()*9)+1;
     let regnestatus = true;
@@ -88,7 +103,6 @@ function nesteRunde(){
     }
     while(regnestatus){
         let regneTypeBestemmer = Math.floor(Math.random()*4)+1;
-        console.log("e" + regneTypeBestemmer)
         
         if (regneTypeBestemmer === 1 && plusPå)
             {
@@ -146,3 +160,5 @@ input.addEventListener("keypress", function(event) {
     svarTest(document.getElementById("svar").value);
   }
 });
+
+
