@@ -1,7 +1,8 @@
-let plusPå = true
-let minusPå = false
-let gangePå = false
-let delePå = true
+let regneStykke = document.getElementById("regneStykke");
+let plusPå;
+let minusPå;
+let gangePå;
+let delePå;
 
 
 let regneTypeTegn;
@@ -12,7 +13,12 @@ let regneTypeTegn;
 
 let runde;
 let svar;
-start()
+
+
+// Check box
+
+
+
 
 function start(){
     runde = 0;
@@ -34,15 +40,56 @@ function svarTest(i){
     }
 }
 
+
+const pluss = document.getElementById('pluss');
+pluss.addEventListener('change', function() {
+  if (this.checked) {
+    plusPå = true
+    console.log(plusPå)
+  } else {
+    plusPå = false
+    console.log(plusPå)
+  }
+});
+const minus = document.getElementById('minus');
+minus.addEventListener('change', function() {
+  if (this.checked) {
+    minusPå = true
+  } else {
+    minusPå = false
+  }
+});
+const dele = document.getElementById('dele');
+dele.addEventListener('change', function() {
+  if (this.checked) {
+    delePå = true
+  } else {
+    delePå = false
+  }
+});
+const gange = document.getElementById('gange');
+gange.addEventListener('change', function() {
+  if (this.checked) {
+    gangePå = true
+  } else {
+    gangePå = false
+  }
+});
+
 function nesteRunde(){
     if (runde === undefined){return;}
     runde++
     let tall1 = Math.floor(Math.random()*9)+1;
     let tall2 = Math.floor(Math.random()*9)+1;
     let regnestatus = true;
+    if (!plusPå && !minusPå &&!gangePå && !delePå){
+        console.log("error");
+        return
+    }
     while(regnestatus){
         let regneTypeBestemmer = Math.floor(Math.random()*4)+1;
-        // console.log(regneTypeBestemmer);
+        console.log("e" + regneTypeBestemmer)
+        
         if (regneTypeBestemmer === 1 && plusPå)
             {
             svar = tall1+tall2;
@@ -76,13 +123,26 @@ function nesteRunde(){
                 regneTypeTegn = "÷";
                 regnestatus = false;
             };
-                
         };
     };
     console.log("Stykke: " + tall1 + " "+ regneTypeTegn +" "+tall2)
     console.log("Svar: "+svar)
-
-    let element = document.getElementById("regneStykke");
-    
-    // element.innerHTML =+ tall1 + " "+ regneTypeTegn +" "+tall2;
+    regneStykke.innerHTML = tall1 + " "+ regneTypeTegn +" "+tall2 + " = "
 }
+
+
+
+
+
+
+
+
+
+
+
+var input = document.getElementById("svar");
+input.addEventListener("keypress", function(event) {
+  if (event.key === "Enter") {
+    svarTest(document.getElementById("svar").value);
+  }
+});
